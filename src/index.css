@@ -1,9 +1,176 @@
-@keyframes bgOpacity {
-  from {
-    z-index: 100;
-  }
+/* ==========================================================================
+   TECHNICAL NOTEBOOK DESIGN SYSTEM
+   Editorial Research Journal x Technical Field Notes
+   Tokens: Warm near-black (#141312) | Warm off-white (#EDE8DF) | Accent (#F55800)
+   ========================================================================== */
 
-  to {
-    z-index: -1;
+:root {
+  /* --- Colour Tokens --- */
+  --bg-canvas: #141312;
+  --bg-surface: #191816;
+  --bg-surface-elevated: #201E1C;
+  --text-primary: #EDE8DF;
+  --text-muted: #9E978E;
+  --text-faint: #5A554E;
+  --accent: #F55800;
+  --accent-hover: #FF6A1A;
+  --accent-subtle: rgba(245, 88, 0, 0.12);
+  --rule-hairline: rgba(237, 232, 223, 0.15);
+  --rule-subtle: rgba(237, 232, 223, 0.07);
+  --hover-row: rgba(237, 232, 223, 0.035);
+  --focus-ring: #F55800;
+  --selection-bg: #F55800;
+  --selection-text: #141312;
+
+  /* --- Font Families --- */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* --- Fluid Typography Scale (clamp-based) --- */
+  --type-display: clamp(2.875rem, 6.5vw, 5.75rem);
+  --type-h1: clamp(2.125rem, 4.2vw, 3.5rem);
+  --type-h2: clamp(1.625rem, 3vw, 2.25rem);
+  --type-h3: clamp(1.25rem, 1.8vw, 1.625rem);
+  --type-body-lg: 1.125rem;
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-mono: 0.8125rem;
+  --type-mono-sm: 0.75rem;
+
+  /* --- 8px Spacing Scale --- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* --- Geometry & Rules --- */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --border-hairline: 1px solid var(--rule-hairline);
+  --border-subtle: 1px solid var(--rule-subtle);
+}
+
+/* Base Document Reset */
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Hairline Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 232, 223, 0.18);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 232, 223, 0.35);
+}
+
+/* Utility Classes */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* Hairline Rules */
+.hairline-b {
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.hairline-y {
+  border-top: 1px solid var(--rule-hairline);
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+/* Interactive Text Underline */
+.editorial-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--rule-hairline);
+  transition: background-color 0.15s ease, height 0.15s ease;
+}
+
+.editorial-link:hover {
+  color: var(--accent);
+}
+
+.editorial-link:hover::after {
+  background-color: var(--accent);
+  height: 1px;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

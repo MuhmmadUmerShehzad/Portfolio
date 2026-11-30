@@ -1,10 +1,19 @@
 {
   "description": "Fullstack Software Engineer specializing in Unity 3D Game Development, Web Development, and Natural Language Processing (NLP). I design and develop interactive 3D mechanics, scalable web solutions, and AI-driven models. With hands-on experience in C#, Python, Unity Engine, ASP.NET, React.js, and Node.js, I bridge the gap between immersive game design, robust full-stack applications, and intelligent NLP systems. Currently pursuing a Bachelor's in CS at PIEAS.",
-  "resumeUrl": "#",
+  "resumeUrl": "/Muhammad_Umer_Shehzad_CV.pdf",
   "skills": {
     "languages": {
       "icon": "fas fa-code",
-      "techs": ["C#", "Python", "JavaScript", "HTML", "CSS", "SQL", "TypeScript", "VB.NET"]
+      "techs": [
+        "C#",
+        "Python",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "SQL",
+        "TypeScript",
+        "VB.NET"
+      ]
     },
     "frameWorks": {
       "icon": "fas fa-terminal",

@@ -1,85 +1,154 @@
 import React from "react";
-import { Grid } from "@material-ui/core";
-import { Box, Icon, Profile, Text } from "./styled";
-import social from "../../helper/social.json";
-import { theme } from "../../core/theme";
-import profile from "../../assets/bg.png";
-import animations from "../../helper/animations.json";
+import styled from "styled-components";
+import { Container } from "react-bootstrap";
 
-const Home: React.FC<Home> = (props: Home) => {
+const HeroSection = styled.section`
+  padding: 100px 0 80px 0;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--rule-hairline);
+
+  @media (max-width: 768px) {
+    padding: 60px 0 50px 0;
+  }
+`;
+
+const HeroContent = styled.div`
+  max-width: 980px;
+`;
+
+const Headline = styled.h1`
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+`;
+
+const Paragraph = styled.p`
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 820px;
+  margin-bottom: 24px;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+`;
+
+const MetaLine = styled.div`
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 36px;
+`;
+
+const TextLinksRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+
+  a {
+    color: var(--text-primary);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.15s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-hairline);
+      transition: background-color 0.15s ease;
+    }
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+
+      &::after {
+        background-color: var(--accent);
+      }
+    }
+  }
+
+  .separator {
+    color: var(--text-faint);
+  }
+`;
+
+const Home: React.FC = () => {
   return (
-    <Box>
-      <Grid container className="align-items-center px-3">
-        <Grid item xl={1} md={12} lg={1} xs={12}>
-          <Grid className="my-3" container>
-            {social.social.map((i) => (
-              <Grid key={i.class} item xs={1} md={1} lg={12} xl={12} className="mr-3 mr-sm-0">
-                <a target="_blank" rel="noreferrer" href={i.link}>
-                  <Icon className={i.class}></Icon>
-                </a>
-              </Grid>
-            ))}
-          </Grid>
-        </Grid>
-        <Grid item xl={6} md={12} lg={6} xs={12}>
-          <Text
-            data-aos={animations.home["introduction-text"]}
-            data-aos-duration={animations.home["duration-intro"]}
-            data-aos-anchor-placement="center-bottom"
-            color={theme.colors?.titleText}
-            fontSize={theme.fonts?.title.fontSize}
-            fontFamilly={theme.fonts?.title.fontFamilly}
-          >
-            {props.main}
-          </Text>
-          <Text
-            data-aos={animations.home["title-text"]}
-            data-aos-duration={animations.home["duration-title"]}
-            data-aos-anchor-placement="center-bottom"
-            color={theme.colors?.mainText}
-            fontSize={theme.fonts?.secondary.fontSize}
-            fontFamilly={theme.fonts?.secondary.fontFamilly}
-          >
-            {props.title}
-          </Text>
-          <Text
-            data-aos={animations.home["description-text"]}
-            data-aos-duration={animations.home["duration-description"]}
-            data-aos-anchor-placement="center-bottom"
-            color={theme.colors?.mainText}
-            fontSize={theme.fonts?.primary.fontSize}
-            fontFamilly={theme.fonts?.primary.fontFamilly}
-          >
-            {props.intro}
-          </Text>
-        </Grid>
-        <Grid
-          item
-          xl={5}
-          md={12}
-          lg={5}
-          xs={12}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <Profile
-            data-aos={animations.home.image}
-            data-aos-duration={animations.home["duration-description"]}
-            data-aos-anchor-placement="center-bottom"
-          >
-            <img
-              className=""
-              src={profile}
-              alt=" M Umer Shehzad "
-              style={{ height: 500 }}
-            />
-          </Profile>
-        </Grid>
-      </Grid>
-    </Box>
+    <HeroSection id="home">
+      <Container>
+        <HeroContent>
+          <Headline>
+            I build robot perception, visual SLAM, and full-stack AI systems.
+          </Headline>
+
+          <Paragraph>
+            Final-year B.S. Computer and Information Sciences student at PIEAS (CGPA 3.76/4.00)
+            with hands-on experience in robot perception, monocular visual SLAM, real-time
+            sensor-to-control pipelines, and LLM/RAG systems. Leading perception and visual SLAM
+            for an autonomous agent in simulated GPS-denied 3D environments, extending a published
+            industrial QA LLM/RAG pipeline under faculty supervision, and previously rebuilt
+            GreenAI&apos;s production platform at NASTP.
+          </Paragraph>
+
+          <MetaLine>
+            B.S. CIS · PIEAS · CGPA 3.76/4.00 · IELTS 8.0 · Islamabad
+          </MetaLine>
+
+          <TextLinksRow>
+            <a
+              href="https://github.com/MuhmmadUmerShehzad"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <span className="separator">/</span>
+            <a
+              href="https://www.linkedin.com/in/m-umer-shehzad/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+            <span className="separator">/</span>
+            <a href="mailto:umer.shehzad2004@gmail.com">
+              Email ↗
+            </a>
+            <span className="separator">/</span>
+            <a
+              href="/Muhammad_Umer_Shehzad_CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Résumé (PDF) ↓
+            </a>
+            <span className="separator">/</span>
+            <a
+              href="/Muhammad_Umer_Shehzad_CV.docx"
+              download="Muhammad_Umer_Shehzad_CV.docx"
+            >
+              Résumé (DOCX) ↓
+            </a>
+          </TextLinksRow>
+        </HeroContent>
+      </Container>
+    </HeroSection>
   );
 };
 
