@@ -17,7 +17,6 @@
     "@types/react-bootstrap": "^0.32.25",
     "@types/react-dom": "^16.9.8",
     "@types/react-test-renderer": "^17.0.1",
-    "animated-styled-components": "^0.6.0",
     "aos": "^2.3.4",
     "bootstrap": "^4.6.0",
     "react": "^17.0.1",
